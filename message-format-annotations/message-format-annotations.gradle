@@ -127,7 +127,7 @@ tasks.named('javadoc', Javadoc) {
     ])
 
     linksOffline(
-        "https://javadoc.io/doc/de.sayayi.lib/message-format/${project.version}/",
+        "https://javadoc.io/doc/de.sayayi.lib/message-format/${messageBuild.releaseVersion}/",
         "${rootDir}/gradle/javadocs/message-format")
     linksOffline(
         "https://javadoc.io/doc/org.jetbrains/annotations/${resolveVersion('annotations')}/",
