@@ -18,9 +18,6 @@
 //file:noinspection GroovyAssignabilityCheck
 
 
-import de.sayayi.gradle.BuildSupport
-
-
 plugins {
   id 'java-gradle-plugin'
 
@@ -135,7 +132,7 @@ publishing {
   publications {
     withType(MavenPublication).configureEach {
       pom {
-        url = "https://lib.sayayi.de/message-format/${releaseVersion}/gradle-plugin/"
+        url = "https://lib.sayayi.de/message-format/${messageBuild.releaseVersion}/gradle-plugin/"
       }
     }
   }
@@ -162,8 +159,8 @@ tasks.named('publishPlugins') {
 }
 
 
-releaseTask.configure {
-  if (BuildSupport.isSnapshot(project))
+tasks.named('releaseMessageGradlePluginArtifacts') {
+  if (messageBuild.snapshot)
     dependsOn ':message-gradle-plugin:publishMessageFormatPluginMarkerMavenPublicationToMavenCentralSnapshotRepository'
   else
     dependsOn ':message-gradle-plugin:publishPlugins'

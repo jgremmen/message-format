@@ -31,6 +31,8 @@ import static java.time.ZoneOffset.UTC
 plugins {
   id 'java-library'
   id 'com.adarshr.test-logger'
+
+  id 'de.sayayi.message.base'
 }
 
 
@@ -75,7 +77,7 @@ tasks.named('test', Test) {
 // time of the last commit: SOURCE_DATE_EPOCH (reproducible builds), CI_COMMIT_TIMESTAMP (GitLab CI)
 // or the git history (local builds); git is only executed if neither environment variable is set
 //noinspection GroovyAssignabilityCheck
-ext.commitTime = providers
+def commitTime = providers
     .environmentVariable('SOURCE_DATE_EPOCH')
     .map { Instant.ofEpochSecond(it.trim() as long).atOffset(UTC) }
     .orElse(providers
@@ -116,8 +118,8 @@ tasks.withType(Jar).configureEach {
         'Implementation-Vendor': 'Jeroen Gremmen',
         'Implementation-Vendor-Id': project.group,
         'Implementation-Title': project.name,
-        'Implementation-Version': releaseVersion,
-        'Implementation-URL': "https://lib.sayayi.de/message-format/${releaseVersion}/",
+        'Implementation-Version': messageBuild.releaseVersion,
+        'Implementation-URL': "https://lib.sayayi.de/message-format/${messageBuild.releaseVersion}/",
         'Created-By': javaToolchains
             .compilerFor(java.toolchain)
             .map { it.metadata.javaRuntimeVersion },

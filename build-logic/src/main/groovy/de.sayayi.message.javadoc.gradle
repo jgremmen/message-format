@@ -17,6 +17,11 @@
 //file:noinspection SpellCheckingInspection
 
 
+plugins {
+  id 'java'
+}
+
+
 tasks.named('javadoc', Javadoc) {
   title = "${project.description} ${version}"
 

@@ -72,7 +72,7 @@ publishing {
   publications {
     withType(MavenPublication).configureEach {
       pom {
-        url = "https://lib.sayayi.de/message-format/${releaseVersion}/add-on/log4j/"
+        url = "https://lib.sayayi.de/message-format/${messageBuild.releaseVersion}/add-on/log4j/"
       }
     }
   }

@@ -140,7 +140,7 @@ publishing {
   publications {
     withType(MavenPublication).configureEach {
       pom {
-        url = "https://lib.sayayi.de/message-format/${releaseVersion}/adopter/annotation/"
+        url = "https://lib.sayayi.de/message-format/${messageBuild.releaseVersion}/adopter/annotation/"
 
         licenses {
           license {

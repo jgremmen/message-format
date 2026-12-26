@@ -24,6 +24,9 @@ import de.sayayi.gradle.NoticeExtension
 
 plugins {
   id 'org.danilopianini.publish-on-central'
+
+  id 'de.sayayi.message.base'
+  id 'de.sayayi.message.java-library'
 }
 
 
@@ -59,7 +62,7 @@ publishing {
     }
   }
 
-  if (snapshot) {
+  if (messageBuild.snapshot) {
     repositories {
       maven {
         name = 'mavenCentralSnapshot'
@@ -117,9 +120,8 @@ tasks.named('zipMavenCentralPortalPublication') {
 }
 
 
-ext.releaseTask = BuildSupport.registerReleaseTask(project)
-ext.releaseTask.configure {
-  if (snapshot)
+BuildSupport.registerReleaseTask(project).configure {
+  if (messageBuild.snapshot)
     dependsOn 'publishOSSRHPublicationToMavenCentralSnapshotRepository'
   else {
     dependsOn 'zipMavenCentralPortalPublication'
@@ -130,6 +132,6 @@ ext.releaseTask.configure {
 
 
 tasks.configureEach {
-  if (name.endsWith('ToMavenLocal') || (snapshot && name.contains('MavenCentralPortal')))
+  if (name.endsWith('ToMavenLocal') || (messageBuild.snapshot && name.contains('MavenCentralPortal')))
     group = null
 }

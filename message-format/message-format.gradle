@@ -221,7 +221,7 @@ publishing {
   publications {
     withType(MavenPublication).configureEach {
       pom {
-        url = "https://lib.sayayi.de/message-format/${releaseVersion}/"
+        url = "https://lib.sayayi.de/message-format/${messageBuild.releaseVersion}/"
       }
     }
   }
