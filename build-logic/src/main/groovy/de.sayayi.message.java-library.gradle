@@ -50,7 +50,8 @@ configurations.named('testCompileOnly') {
 dependencies {
   compileOnly libs.jetbrains.annotations
 
-  testImplementation libs.bundles.mockito.test
+  testImplementation libs.mockito.core
+  testImplementation platform(libs.junit.bom)
   testImplementation libs.junit.jupiter.api
   testImplementation libs.junit.jupiter.params
 
