@@ -71,11 +71,30 @@ publishing {
         mavenContent {
           snapshotsOnly()
         }
+      }
+    }
+  }
+}
 
-        credentials {
-          username = providers.gradleProperty('mavenCentralPortalUsername').orNull
-          password = providers.gradleProperty('mavenCentralPortalPassword').orNull
-        }
+
+// credentials of the snapshot repository (mavenCentralPortalUsername, mavenCentralPortalPassword); they are only
+// resolved if a task publishing to the repository is about to run, which fails before running any task if they are
+// missing, naming the missing properties
+if (messageBuild.snapshot) {
+  def snapshotRepository = publishing.repositories.getByName('mavenCentralSnapshot') as MavenArtifactRepository
+  def snapshotCredentials = providers.credentials(PasswordCredentials, 'mavenCentralPortal')
+
+  gradle.taskGraph.whenReady { graph ->
+    def publishesSnapshot = tasks
+        .withType(PublishToMavenRepository)
+        .any { it.repository == snapshotRepository && graph.hasTask(it) }
+
+    if (publishesSnapshot) {
+      def credentials = snapshotCredentials.get()
+
+      snapshotRepository.credentials {
+        username = credentials.username
+        password = credentials.password
       }
     }
   }
