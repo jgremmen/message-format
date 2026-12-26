@@ -19,6 +19,7 @@
 
 
 import de.sayayi.gradle.GenerateNotice
+import de.sayayi.gradle.GitCommitTime
 import de.sayayi.gradle.JavaAgentArgumentProvider
 import de.sayayi.gradle.NoticeExtension
 
@@ -74,8 +75,9 @@ tasks.named('test', Test) {
 }
 
 
-// time of the last commit: SOURCE_DATE_EPOCH (reproducible builds), CI_COMMIT_TIMESTAMP (GitLab CI)
-// or the git history (local builds); git is only executed if neither environment variable is set
+// time of the last commit: SOURCE_DATE_EPOCH (reproducible builds), CI_COMMIT_TIMESTAMP (GitLab CI) or the git history
+// (local builds); git is only executed if neither environment variable is set. Without git (e.g. a source archive) the
+// build fails with a message asking for SOURCE_DATE_EPOCH
 //noinspection GroovyAssignabilityCheck
 def commitTime = providers
     .environmentVariable('SOURCE_DATE_EPOCH')
@@ -84,13 +86,8 @@ def commitTime = providers
         .environmentVariable('CI_COMMIT_TIMESTAMP')
         .map { OffsetDateTime.parse(it.trim()).withOffsetSameInstant(UTC) })
     .orElse(providers
-        .exec {
-          workingDir = rootDir
-          commandLine 'git', 'log', '-1', '--format=%ct'
-        }
-        .standardOutput
-        .asText
-        .map { Instant.ofEpochSecond(it.trim() as long).atOffset(UTC) })
+        .of(GitCommitTime) { spec -> spec.parameters.workingDirectory = layout.settingsDirectory }
+        .map { Instant.ofEpochSecond(it).atOffset(UTC) })
 
 
 // project specific information for META-INF/NOTICE
