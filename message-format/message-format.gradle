@@ -143,14 +143,7 @@ tasks.named('generateTestGrammarSource', AntlrTask) {
 
 
 tasks.named('compileJava') {
-  dependsOn tasks.named('generateGrammarSource')
-
   options.compilerArgs << '-implicit:class'
-}
-
-
-tasks.named('compileTestJava') {
-  dependsOn tasks.named('generateTestGrammarSource')
 }
 
 
@@ -248,7 +241,7 @@ idea {
 }
 
 
-tasks.register('generate-compatibility-export', JavaExec) {
+tasks.register('generateCompatibilityExport', JavaExec) {
   group = 'verification'
   description = 'Export pre-defined set of messages for compatibility test.'
 

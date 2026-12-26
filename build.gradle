@@ -13,6 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+//file:noinspection GroovyAssignabilityCheck
+
+
 plugins {
   id 'de.sayayi.message.base' apply false
   id 'de.sayayi.message.java-library' apply false
@@ -34,7 +38,7 @@ def projectLocalRepositoryDirs = configurations.resolvable('projectLocalReposito
 
   attributes {
     attribute(
-        Category.CATEGORY_ATTRIBUTE as Attribute<Object>,
+        Category.CATEGORY_ATTRIBUTE,
         objects.named(Category, 'project-local-repository'))
   }
 }
@@ -61,8 +65,6 @@ tasks.register(messageBuild.snapshot ? 'releaseAllSnapshots' : 'releaseAll') {
   description = messageBuild.snapshot
       ? 'Release all snapshot artifacts to Maven Central Repository.'
       : 'Release final artifacts to Maven Central repository.'
-
-  inputs.property('snapshot', messageBuild.snapshot)
 
   dependsOn ':message-format:releaseMessageFormatArtifacts'
   dependsOn ':message-format-annotations:releaseMessageFormatAnnotationsArtifacts'

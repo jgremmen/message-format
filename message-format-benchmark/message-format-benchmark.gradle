@@ -77,7 +77,4 @@ tasks.register('jmh', JavaExec) {
 
   def jmhArgs = providers.gradleProperty('jmh.args')
   argumentProviders.add({ jmhArgs.map { it.trim().split(/\s+/).toList() }.getOrElse([]) } as CommandLineArgumentProvider)
-
-  // benchmark results depend on the machine state, never on task inputs only
-  outputs.upToDateWhen { false }
 }

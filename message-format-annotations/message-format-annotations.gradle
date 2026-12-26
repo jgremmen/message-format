@@ -40,7 +40,7 @@ notice {
   appendix = layout.projectDirectory.file('src/main/notice/NOTICE-asm')
   appendixProperties.put('asmVersion', providers.provider {
     configurations
-        .asmToBundle
+        .asmToBundleClasspath
         .incoming
         .resolutionResult
         .allComponents
@@ -51,18 +51,25 @@ notice {
 }
 
 
-configurations {
-  asmToBundle
+// ASM library bundled into the jar, relocated to another package
+def asmToBundle = configurations.dependencyScope('asmToBundle')
+def asmToBundleClasspath = configurations.resolvable('asmToBundleClasspath') {
+  extendsFrom asmToBundle.get()
+}
 
-  compileOnly.extendsFrom asmToBundle
-  testImplementation.extendsFrom asmToBundle
+configurations.named('compileOnly') {
+  extendsFrom asmToBundle.get()
+}
+
+configurations.named('testImplementation') {
+  extendsFrom asmToBundle.get()
 }
 
 
 dependencies {
   api project(':message-format')
 
-  asmToBundle libs.asm
+  add(asmToBundle.name, libs.asm)
 
   testImplementation testFixtures(project(':message-format'))
 }
@@ -83,7 +90,7 @@ def asmMainDir = layout.buildDirectory.dir('classes/asm/main')
 tasks.register('prepareRelocatedAsmClasses', RelocateAsmClasses) {
   description = 'Prepare relocated ASM library classes.'
 
-  asmJars.from(configurations.asmToBundle)
+  asmJars.from(asmToBundleClasspath)
   relocatedPackage = relocatedAsmPackage
   outputDirectory = asmMainDir
 }

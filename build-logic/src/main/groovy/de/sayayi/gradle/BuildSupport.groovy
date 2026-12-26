@@ -81,8 +81,6 @@ final class BuildSupport
       group = 'release'
       description = "Release ${projectName} ${snapshot ? 'snapshot ' : ''}artifacts to Maven Central Repository."
 
-      inputs.property('snapshot', snapshot)
-
       dependsOn 'publishToProjectLocalRepository'
     }
   }
