@@ -32,8 +32,13 @@ def highlightDir = layout.projectDirectory
 def grammarDir = layout.settingsDirectory.dir('message-format/src/main/antlr')
 def testResourceDir = layout.settingsDirectory.dir('message-format/src/test/resources')
 
-// the ANTLR tool must have exactly the version of the antlr4 runtime in package.json
-def antlrVersion = new JsonSlurper().parse(highlightDir.file('package.json').asFile).dependencies.antlr4
+// the ANTLR tool must have exactly the version of the antlr4 runtime in package.json; read through a provider, so
+// package.json is a configuration cache input
+def antlrVersion = providers
+    .fileContents(highlightDir.file('package.json'))
+    .asText
+    .map { new JsonSlurper().parseText(it).dependencies.antlr4 }
+    .get()
 
 // the package version follows the library version (message-format in gradle/libs.versions.toml)
 def libraryVersion = project.version.toString()
