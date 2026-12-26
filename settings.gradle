@@ -22,6 +22,58 @@ pluginManagement {
 }
 
 
+// the snapshot repository is only declared for snapshot versions of the library (message-format in
+// gradle/libs.versions.toml); in a release build it could otherwise provide snapshots for version ranges
+def snapshot = providers
+    .fileContents(layout.settingsDirectory.file('gradle/libs.versions.toml'))
+    .asText
+    .map { (it =~ /(?m)^message-format\s*=\s*'([^']+)'/)[0][1].endsWith('-SNAPSHOT') }
+    .get()
+
+
+dependencyResolutionManagement {
+  repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+
+  repositories {
+    if (snapshot) {
+      maven {
+        name = 'MavenSnapshots'
+        url = 'https://central.sonatype.com/repository/maven-snapshots/'
+
+        mavenContent {
+          includeGroup 'de.sayayi.lib'
+          snapshotsOnly()
+        }
+      }
+    }
+
+    mavenCentral {
+      mavenContent {
+        releasesOnly()
+      }
+    }
+
+    // Node.js distributions for syntax/highlight, as declared by the node-gradle plugin (node.distBaseUrl = null)
+    ivy {
+      name = 'Node.js'
+      url = 'https://nodejs.org/dist'
+
+      patternLayout {
+        artifact 'v[revision]/[artifact](-v[revision]-[classifier]).[ext]'
+      }
+
+      metadataSources {
+        artifact()
+      }
+
+      content {
+        includeModule 'org.nodejs', 'node'
+      }
+    }
+  }
+}
+
+
 include 'message-format'
 include 'message-format-annotations'
 include 'message-format-icu'

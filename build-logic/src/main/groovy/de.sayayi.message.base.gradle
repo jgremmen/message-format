@@ -32,7 +32,3 @@ version = versionCatalogs.named('libs').findVersion('message-format').get().requ
 
 extensions.create('messageBuild', MessageBuildExtension,
     BuildSupport.isSnapshot(project), BuildSupport.releaseVersion(project))
-
-
-// applied after setting the version
-pluginManager.apply('de.sayayi.message.repositories')

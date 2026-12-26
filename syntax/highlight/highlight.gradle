@@ -59,6 +59,8 @@ node {
   version = libs.versions.nodejs.get()
 
   download = true
+  // the Node.js repository is declared in settings.gradle
+  distBaseUrl = null
   workDir = new File(gradle.gradleUserHomeDir, 'nodejs')
 }
 

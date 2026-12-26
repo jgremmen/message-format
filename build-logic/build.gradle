@@ -25,12 +25,6 @@ layout.buildDirectory = '.build'
 group = 'de.sayayi.buildlogic'
 
 
-repositories {
-  gradlePluginPortal()
-  mavenCentral()
-}
-
-
 dependencies {
   implementation libs.publish.on.central.gradle.plugin
   implementation libs.test.logger.gradle.plugin
