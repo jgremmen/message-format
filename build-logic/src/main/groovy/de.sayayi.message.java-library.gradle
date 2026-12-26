@@ -57,6 +57,11 @@ dependencies {
 
 
 java {
+  // default for all tasks using a JDK: compile, javadoc, test and JavaExec
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(21)
+  }
+
   withJavadocJar()
   withSourcesJar()
 }
@@ -114,7 +119,7 @@ tasks.withType(Jar).configureEach {
         'Implementation-Version': releaseVersion,
         'Implementation-URL': "https://lib.sayayi.de/message-format/${releaseVersion}/",
         'Created-By': javaToolchains
-            .compilerFor { languageVersion = JavaLanguageVersion.of(21) }
+            .compilerFor(java.toolchain)
             .map { it.metadata.javaRuntimeVersion },
         'Built-Date': commitTime.map { it.format('yyyy-MM-dd HH:mm:ss') }
     )
@@ -132,21 +137,12 @@ tasks.withType(Jar).configureEach {
 
 
 tasks.withType(JavaCompile).configureEach {
-  javaCompiler = javaToolchains.compilerFor {
-    languageVersion = JavaLanguageVersion.of(21)
-  }
-
-  options.release = 21
   options.encoding = 'UTF-8'
   options.compilerArgs << '-parameters'
 }
 
 
 tasks.withType(Test).configureEach {
-  javaLauncher = javaToolchains.launcherFor {
-    languageVersion = JavaLanguageVersion.of(21)
-  }
-
   defaultCharacterEncoding = 'UTF-8'
 
   // Disable class data sharing to avoid bootstrap classpath warning from Lombok

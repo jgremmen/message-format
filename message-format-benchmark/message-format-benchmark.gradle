@@ -52,12 +52,15 @@ dependencies {
 }
 
 
-tasks.withType(JavaCompile).configureEach {
-  javaCompiler = javaToolchains.compilerFor {
+java {
+  // default for all tasks using a JDK: compile and the jmh JavaExec
+  toolchain {
     languageVersion = JavaLanguageVersion.of(21)
   }
+}
 
-  options.release = 21
+
+tasks.withType(JavaCompile).configureEach {
   options.encoding = 'UTF-8'
 }
 
@@ -65,10 +68,6 @@ tasks.withType(JavaCompile).configureEach {
 tasks.register('jmh', JavaExec) {
   group = 'verification'
   description = 'Runs the JMH benchmarks. JMH command line options can be passed with -Pjmh.args="...".'
-
-  javaLauncher = javaToolchains.launcherFor {
-    languageVersion = JavaLanguageVersion.of(21)
-  }
 
   mainClass = 'org.openjdk.jmh.Main'
   classpath = sourceSets.main.runtimeClasspath
