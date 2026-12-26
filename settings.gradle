@@ -53,20 +53,25 @@ dependencyResolutionManagement {
       }
     }
 
-    // Node.js distributions for syntax/highlight, as declared by the node-gradle plugin (node.distBaseUrl = null)
-    ivy {
-      name = 'Node.js'
-      url = 'https://nodejs.org/dist'
+    // Node.js distributions for syntax/highlight, as declared by the node-gradle plugin (node.distBaseUrl = null);
+    // exclusive, so the other repositories are not searched for org.nodejs:node
+    exclusiveContent {
+      forRepository {
+        ivy {
+          name = 'Node.js'
+          url = 'https://nodejs.org/dist'
 
-      patternLayout {
-        artifact 'v[revision]/[artifact](-v[revision]-[classifier]).[ext]'
+          patternLayout {
+            artifact 'v[revision]/[artifact](-v[revision]-[classifier]).[ext]'
+          }
+
+          metadataSources {
+            artifact()
+          }
+        }
       }
 
-      metadataSources {
-        artifact()
-      }
-
-      content {
+      filter {
         includeModule 'org.nodejs', 'node'
       }
     }
