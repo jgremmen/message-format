@@ -144,7 +144,8 @@ tasks.withType(JavaCompile).configureEach {
 tasks.withType(Test).configureEach {
   defaultCharacterEncoding = 'UTF-8'
 
-  // Disable class data sharing to avoid bootstrap classpath warning from Lombok
+  // Disable class data sharing: Mockito's inline mock maker appends to the bootstrap classpath when the first mock is
+  // created, which makes the JVM warn that sharing is only supported for boot loader classes
   jvmArgs '-Xshare:off'
 
   def javaAgents = objects.newInstance(JavaAgentArgumentProvider)
