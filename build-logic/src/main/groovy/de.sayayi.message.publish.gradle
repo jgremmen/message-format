@@ -153,4 +153,9 @@ BuildSupport.registerReleaseTask(project).configure {
 tasks.configureEach {
   if (name.endsWith('ToMavenLocal') || (messageBuild.snapshot && name.contains('MavenCentralPortal')))
     group = null
+
+  // the Maven Central Portal tasks of the publish-on-central plugin cannot be stored in the configuration cache;
+  // builds running them (releaseAll) run without the configuration cache instead of failing
+  if (name.contains('MavenCentralPortal'))
+    notCompatibleWithConfigurationCache('Maven Central Portal tasks of publish-on-central cannot be serialized')
 }
